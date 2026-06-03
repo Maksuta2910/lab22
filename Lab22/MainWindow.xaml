@@ -1,0 +1,55 @@
+﻿<Window x:Class="Lab22.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Lab22"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <DockPanel>
+
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="Файл" Name="menuFile">
+                <MenuItem Header="Створити" Name="menuNew" Click="menuNew_Click"/>
+                <MenuItem Header="Відкрити" Name="menuOpen" Command="ApplicationCommands.Open"/>
+                <MenuItem Header="Зберегти" Name="menuSave" Command="ApplicationCommands.Save"/>
+            </MenuItem>
+
+            <MenuItem Header="Формат" Name="menuFormat">
+                <MenuItem Header="По лівому краю" Name="menuAlignLeft" Click="menuAlignLeft_Click"/>
+                <MenuItem Header="По центру" Name="menuAlignCenter" Click="menuAlignCenter_Click"/>
+                <MenuItem Header="По правому краю" Name="menuAlignRight" Click="menuAlignRight_Click"/>
+            </MenuItem>
+
+            <MenuItem Header="Опції" Name="menuOptions">
+                <MenuItem Header="Вставити зображення" Name="menuInsertImage" Click="menuInsertImage_Click"/>
+            </MenuItem>
+
+            <MenuItem Header="Мова" Name="menuLanguage">
+                <MenuItem Header="Українська" Name="menuLangUA" Click="menuLangUA_Click"/>
+                <MenuItem Header="English" Name="menuLangEN" Click="menuLangEN_Click"/>
+            </MenuItem>
+        </Menu>
+
+        <ToolBar DockPanel.Dock="Top">
+            <ToggleButton Name="btnBold" Command="EditingCommands.ToggleBold" FontWeight="Bold" Width="25">B</ToggleButton>
+            <ToggleButton Name="btnItalic" Command="EditingCommands.ToggleItalic" FontStyle="Italic" Width="25">I</ToggleButton>
+            <ToggleButton Name="btnUnderline" Command="EditingCommands.ToggleUnderline" Width="25">
+                <TextBlock TextDecorations="Underline">U</TextBlock>
+            </ToggleButton>
+            <Separator/>
+
+            <ComboBox Name="cmbFontFamily" Width="150" DisplayMemberPath="Source" SelectionChanged="cmbFontFamily_SelectionChanged"/>
+            <ComboBox Name="cmbFontSize" Width="50" IsEditable="True" TextBoxBase.TextChanged="cmbFontSize_TextChanged"/>
+        </ToolBar>
+
+        <TabControl Name="tabDocuments">
+        </TabControl>
+
+    </DockPanel>
+
+    <Window.CommandBindings>
+        <CommandBinding Command="ApplicationCommands.Open" Executed="Open_Executed"/>
+        <CommandBinding Command="ApplicationCommands.Save" Executed="Save_Executed"/>
+    </Window.CommandBindings>
+</Window>
