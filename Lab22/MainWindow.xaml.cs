@@ -23,11 +23,9 @@ namespace Lab22
         {
             InitializeComponent();
 
-            // Заповнюємо випадаючі списки шрифтами системи та розмірами
             cmbFontFamily.ItemsSource = Fonts.SystemFontFamilies.OrderBy(f => f.Source);
             cmbFontSize.ItemsSource = new List<double>() { 8, 9, 10, 11, 12, 14, 16, 18, 20, 22, 24, 26, 28, 36, 48, 72 };
 
-            // Одразу створюємо першу порожню вкладку при запуску
             CreateNewTab("Новий документ");
         }
 
@@ -35,21 +33,19 @@ namespace Lab22
         // 1. БАГАТОВІКОННІСТЬ (РОБОТА З ВКЛАДКАМИ)
         // ==========================================
 
-        // Метод, який динамічно створює нову вкладку з текстовим полем
         private void CreateNewTab(string title)
         {
             TabItem newTab = new TabItem();
             newTab.Header = title;
 
             RichTextBox rtb = new RichTextBox();
-            rtb.VerticalScrollBarVisibility = ScrollBarVisibility.Auto; // Додаємо скрол
+            rtb.VerticalScrollBarVisibility = ScrollBarVisibility.Auto; 
 
             newTab.Content = rtb;
             tabDocuments.Items.Add(newTab);
-            tabDocuments.SelectedItem = newTab; // Робимо нову вкладку активною
+            tabDocuments.SelectedItem = newTab; 
         }
 
-        // Допоміжний метод: отримує текстове поле з тієї вкладки, яка зараз відкрита
         private RichTextBox? GetActiveRichTextBox()
         {
             if (tabDocuments.SelectedItem is TabItem activeTab)
@@ -101,7 +97,6 @@ namespace Lab22
                 range.Save(fileStream, DataFormats.Rtf);
                 fileStream.Close();
 
-                // Оновлюємо назву поточної вкладки після збереження
                 if (tabDocuments.SelectedItem is TabItem activeTab)
                 {
                     activeTab.Header = System.IO.Path.GetFileName(dlg.FileName);
@@ -117,9 +112,7 @@ namespace Lab22
             RichTextBox? rtb = GetActiveRichTextBox();
             if (cmbFontFamily.SelectedItem != null && rtb != null)
             {
-                // Застосовуємо шрифт до виділеного тексту
                 rtb.Selection.ApplyPropertyValue(Inline.FontFamilyProperty, cmbFontFamily.SelectedItem);
-                // Важливо: повертаємо курсор назад у текст, щоб можна було одразу друкувати
                 rtb.Focus();
             }
         }
@@ -128,10 +121,9 @@ namespace Lab22
         {
             RichTextBox? rtb = GetActiveRichTextBox();
 
-            // БЕЗПЕКА: Намагаємося правильно перетворити текст із меню на число (double)
             if (rtb != null && double.TryParse(cmbFontSize.Text, out double size))
             {
-                if (size > 0) // Розмір не може бути мінусовим або нулем
+                if (size > 0) 
                 {
                     rtb.Selection.ApplyPropertyValue(Inline.FontSizeProperty, size);
                     rtb.Focus();
@@ -154,9 +146,9 @@ namespace Lab22
             GetActiveRichTextBox()?.Selection.ApplyPropertyValue(Paragraph.TextAlignmentProperty, TextAlignment.Right);
         }
 
-        // ==========================================
-        // 4. ДОДАТКОВІ ФУНКЦІЇ НА 100 БАЛІВ
-        // ==========================================
+        // =====================
+        // 4. ДОДАТКОВІ ФУНКЦІЇ 
+        // =====================
 
         // Вставка зображення
         private void menuInsertImage_Click(object sender, RoutedEventArgs e)
@@ -173,13 +165,10 @@ namespace Lab22
                 Image image = new Image();
                 image.Source = bitmap;
 
-                // Обмежуємо ширину великих картинок, щоб не розривати текст
                 image.Width = bitmap.Width > 600 ? 600 : bitmap.Width;
                 image.Stretch = Stretch.Uniform;
 
-                // Очищаємо виділений текст (якщо користувач щось виділив перед вставкою)
                 rtb.Selection.Text = string.Empty;
-                // Вставляємо картинку безпосередньо на поточну позицію курсора
                 new InlineUIContainer(image, rtb.Selection.Start);
             }
         }
